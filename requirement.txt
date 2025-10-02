@@ -1,0 +1,14 @@
+from transformers import AutoProcessor,
+MusicgenForConditionalGeneration
+import torch
+import scipy.io.wavfile
+processor = AutoProcessor.from_pretrained("facebook/musicgen-small")
+model =
+MusicgenForConditionalGeneration.from_pretrained("facebook/musicgen-
+small")
+model = model.to("cuda")
+prompt = "A futuristic electronic soundtrack"
+inputs = processor(text=[prompt], padding=True, return_tensors="pt")
+audio = model.generate(**inputs, max_new_tokens=256)
+scipy.io.wavfile.write("musicgen_out.wav", rate=32000,
+data=audio[0].cpu().numpy())
